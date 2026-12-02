@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WALL-E 3D — FOR циклі квесті</title>
+<style>
+:root{--bg:#101a2b;--panel:#1c3048;--gold:#f1c66d;--mint:#55dfb5;--text:#edf5ff}
+*{box-sizing:border-box}body{margin:0;background:#0b1422;color:var(--text);font-family:system-ui,Arial,sans-serif}
+.app{max-width:1440px;margin:auto;min-height:100vh;background:var(--bg);overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px;background:linear-gradient(110deg,#182b43,#344c65);border-bottom:1px solid #52657c}
+.logo{font-size:clamp(18px,2.5vw,27px);font-weight:950;color:#ffda80;letter-spacing:.5px}.stats{display:flex;gap:18px;font-size:14px;color:#e4edf8}
+.progress{height:6px;background:#35475e}.bar{height:100%;width:0;background:linear-gradient(90deg,#4bd6ad,#f3cf72);transition:.4s}
+.layout{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 75px)}
+.lesson{padding:clamp(14px,2vw,26px);background:linear-gradient(145deg,#1c304a,#111f32);min-width:0}
+.robot-side{padding:22px 18px;background:radial-gradient(ellipse at 50% 35%,#718194,#293b50 58%,#111d30);display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;position:relative}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#7be5d0;font-weight:900}.lesson h1{font-size:clamp(20px,2.5vw,29px);margin:8px 0 15px}
+.card{background:#273e59;border:1px solid #506985;border-radius:15px;padding:15px;box-shadow:0 12px 30px #0002}
+.card p{font-size:15px;line-height:1.55}.illustration{height:125px;border-radius:11px;background:linear-gradient(130deg,#e9e7c6,#a3c7bd);display:flex;align-items:center;justify-content:center;gap:17px;font-size:clamp(35px,5vw,58px);margin:12px 0}
+.question{font-weight:800;color:#ffe19a;margin-top:12px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+button{border:0;border-radius:10px;padding:12px 14px;font-weight:800;cursor:pointer;transition:.18s;font-size:14px}button:active{transform:scale(.97)}
+.choice{background:#3a526f;color:white;border:1px solid #617b98;text-align:left}.choice:hover{background:#526d8e}.choice.selected{background:#315f5a;border-color:#63e1b7}
+.editor{margin-top:14px;background:#0d1727;border:1px solid #4b617a;border-radius:12px;padding:12px}.editor label{display:block;font-size:12px;color:#c6d8e9;margin-bottom:8px;font-weight:800}
+textarea{width:100%;min-height:150px;resize:vertical;background:#101b2b;color:#a9efb1;border:1px solid #455c75;border-radius:8px;padding:12px;font:14px/1.65 ui-monospace,monospace}
+.actions{display:flex;gap:9px;margin-top:12px}.primary{background:#4bd7ae;color:#102c2b;flex:1}.secondary{background:#3c526f;color:#fff}.next{width:100%;margin-top:12px;background:#f2ca6b;color:#392b0d}
+.output{margin-top:12px;background:#0c1625;border-radius:9px;padding:12px;min-height:48px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace;color:#a8e9ce}.good{color:#80f0bb}.bad{color:#ffaaaa}
+.speech{width:min(560px,100%);background:#f3f3e8;color:#253849;border-radius:17px;padding:14px 17px;text-align:center;line-height:1.5;min-height:65px;box-shadow:0 7px 18px #0004;position:relative}.speech:after{content:"";position:absolute;bottom:-10px;left:50%;border:10px solid transparent;border-top-color:#f3f3e8;border-bottom:0;transform:translateX(-50%)}
+.speech b{color:#ad762b}.stage{height:clamp(330px,43vw,490px);width:100%;display:flex;align-items:center;justify-content:center;perspective:900px;position:relative}
+.floor{position:absolute;bottom:38px;width:78%;height:35px;border-radius:50%;background:#0b1421;filter:blur(13px);opacity:.9}
+.wall-e{position:relative;width:245px;height:315px;cursor:pointer;transform-style:preserve-3d;filter:drop-shadow(0 20px 13px #080e17aa);transition:transform .35s}
+.wall-e:hover{transform:translateY(-4px) rotateY(-5deg)}
+.head{position:absolute;top:17px;left:44px;width:158px;height:127px;border-radius:27px 27px 20px 20px;background:linear-gradient(145deg,#fff0a8 0%,#e7b957 30%,#a36e2e 75%,#76502a);border:6px solid #96713c;box-shadow:inset 5px 6px 10px #fff9,inset -8px -9px 13px #503718,5px 8px 9px #0005;z-index:4}
+.head:before{content:"";position:absolute;top:-13px;left:25px;width:95px;height:10px;border-radius:8px;background:linear-gradient(#f6d98d,#98703b);border:2px solid #98703b}
+.head:after{content:"";position:absolute;left:-13px;top:29px;width:10px;height:53px;border-radius:8px;background:linear-gradient(90deg,#6c4a25,#e4bd6a,#79552a)}
+.lenses{position:absolute;inset:14px 9px 14px;border:4px solid #b69a62;border-radius:15px;background:linear-gradient(140deg,#344b58,#07121d 75%);display:flex;align-items:center;justify-content:center;gap:14px;box-shadow:inset 0 0 18px #000}
+.eye{width:43px;height:49px;border-radius:50%;position:relative;background:radial-gradient(circle at 37% 28%,#fff 0 7%,#c5fbff 13%,#65d9f1 32%,#1681a6 57%,#092c42 78%);border:3px solid #718b91;box-shadow:0 0 15px #5adfff,inset -5px -5px 9px #061723;transition:.25s}
+.eye:after{content:"";position:absolute;width:10px;height:10px;top:7px;left:8px;background:#fff;border-radius:50%;box-shadow:0 0 6px white}
+.neck{position:absolute;top:139px;left:105px;width:30px;height:30px;background:linear-gradient(90deg,#805a2b,#e5bd69,#805a2b);border:4px solid #8d6836;z-index:2}
+.body{position:absolute;top:157px;left:59px;width:128px;height:105px;border-radius:16px 16px 23px 23px;background:linear-gradient(125deg,#fff0b1,#d5a64d 45%,#95612c);border:6px solid #98733b;box-shadow:inset 5px 5px 9px #fff8,inset -6px -7px 12px #5f401d,4px 7px 10px #0005;z-index:3}
+.body:before{content:"WALL·E";position:absolute;top:29px;left:29px;color:#61451e;font-size:15px;font-weight:1000;letter-spacing:1px;text-shadow:1px 1px #f7d88b}
+.body:after{content:"";position:absolute;bottom:11px;left:45px;width:26px;height:6px;background:#79582b;border-radius:5px}
+.arm{position:absolute;top:164px;width:26px;height:79px;border:4px solid #89632e;border-radius:13px;background:linear-gradient(90deg,#9a6b2b,#ffe5a2 45%,#a27531);transform-origin:top center;z-index:3;transition:transform .4s}
+.arm.left{left:34px;transform:rotate(17deg)}.arm.right{right:34px;transform:rotate(-17deg)}
+.hand{position:absolute;bottom:-10px;left:-6px;width:30px;height:22px;border:4px solid #805c2c;border-radius:8px;background:linear-gradient(90deg,#b1833c,#f2d28b)}
+.tread{position:absolute;bottom:0;left:22px;width:201px;height:57px;border:8px solid #737d7d;border-radius:25px;background:repeating-linear-gradient(90deg,#25343c 0 9px,#9ba3a0 9px 13px,#34454b 13px 22px);box-shadow:inset 0 0 0 5px #25333a,0 5px 8px #0007;z-index:5}
+.tear{position:absolute;z-index:8;top:105px;left:102px;font-size:22px;display:none;animation:drop .8s infinite}
+@keyframes drop{to{transform:translateY(25px);opacity:0}}
+.wall-e.happy{animation:jump .55s ease-in-out 3}.wall-e.happy .arm.left{transform:rotate(-145deg)}.wall-e.happy .arm.right{transform:rotate(145deg)}
+@keyframes jump{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-27px) rotate(4deg)}}
+.wall-e.laugh .head{transform:rotate(-5deg) scale(1.04)}.wall-e.shy{transform:rotate(7deg) scale(.96)}
+.wall-e.sad .head{transform:rotate(8deg)}.wall-e.sad .eye{height:29px;margin-top:13px}
+.wall-e.angry .head{transform:rotate(-7deg)}.wall-e.angry .eye{background:radial-gradient(circle,#ffb0a0,#ed3636 55%,#5b1010);box-shadow:0 0 19px red}
+.wall-e.angry .arm.left{transform:rotate(50deg)}.wall-e.angry .arm.right{transform:rotate(-50deg)}
+.wall-e.cry .eye{background:radial-gradient(circle,#fff,#75cfff 40%,#1675b3);box-shadow:0 0 17px #4bbaff}.wall-e.cry .tear{display:block}
+.wall-e.cry .arm.left{transform:rotate(35deg)}.wall-e.cry .arm.right{transform:rotate(-35deg)}
+.mood{font-size:13px;color:#ffe19a;font-weight:800;text-align:center;margin:7px}.touch{font-size:12px;color:#d4e2ed;text-align:center}
+.emotions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:min(500px,100%);margin:12px auto 0}
+.emotions button{background:#344c68;color:white;padding:9px 4px;font-size:12px}.emotions button:hover{background:#526e8c}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.robot-side{min-height:560px}.stage{height:370px}.lesson{padding:13px}.stats{gap:9px;font-size:12px}}
+@media(min-width:761px) and (max-width:1000px){.wall-e{transform:scale(.86)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">🚀 WALL·E 3D QUEST</div><div class="stats"><span id="level">МИССИЯ 1/5</span><span id="score">⭐ 0 ұпай</span><span id="hearts">❤️❤️❤️</span></div></header>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="layout">
+<section class="lesson">
+<div class="eyebrow">PYTHON · 7-СЫНЫП · FOR ЦИКЛІ</div><h1 id="title">🌍 1-миссия: Роботтың сынағы</h1>
+<div class="card"><b id="taskname">Білімді тексер!</b><p id="desc">WALL-E-ге көмектесіп, дұрыс жауапты таңда.</p>
+<div class="illustration" id="picture">🤖 🔢 🚀</div><div class="question" id="question">Python тілінде FOR циклі не үшін қолданылады?</div>
+<div class="answers" id="answers"></div></div>
+<div class="editor" id="editor" hidden><label>⌨️ PYTHON КОДЫ · ҚАЖЕТТІ САНДАРДЫ ӨЗГЕРТ</label><textarea id="code" spellcheck="false"></textarea></div>
+<div class="actions"><button class="primary" id="check">✓ ЖАУАПТЫ ТЕКСЕРУ</button><button class="secondary" id="hint">💡 КЕҢЕС</button></div>
+<div class="output" id="output">WALL-E сенің жауабыңды күтіп тұр...</div><button class="next" id="next" hidden>КЕЛЕСІ ТАПСЫРМА ➜</button>
+</section>
+<section class="robot-side">
+<div class="eyebrow">СЕНІҢ ҒАРЫШТАҒЫ ДОСЫҢ</div>
+<div class="speech" id="speech"><b>WALL-E:</b> Сәлем! Мені сипап көр! Менде түрлі эмоциялар бар! 🤖</div>
+<div class="stage"><div class="floor"></div><div class="wall-e" id="robot" role="button" tabindex="0" aria-label="WALL-E-ді сипау">
+<div class="head"><div class="lenses"><div class="eye"></div><div class="eye"></div></div></div><div class="tear">💧</div><div class="neck"></div><div class="body"></div><div class="arm left"><div class="hand"></div></div><div class="arm right"><div class="hand"></div></div><div class="tread"></div>
+</div></div>
+<div class="mood" id="mood">😊 Көңіл күйі: Қуанышты</div><div class="touch">👆 WALL-E-ді бас немесе сипа — эмоциясын өзгерт!</div>
+<div class="emotions"><button data-mood="happy">🥳 Қуанту</button><button data-mood="laugh">😂 Күлдіру</button><button data-mood="shy">😊 Ұялту</button><button data-mood="angry">😠 Ашуландыру</button><button data-mood="sad">😔 Мұңайту</button><button data-mood="cry">😭 Жылату</button></div>
+</section>
+</div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let index=0,points=0,lives=3,locked=false,touch=0,finished=false;
+const missions=[
+{title:'🌍 1-миссия: Роботтың сынағы',name:'Тест тапсырмасы',desc:'WALL-E өзінің Python білімін тексергісі келеді. Дұрыс жауапты таңда!',pic:'🤖 🔢 🚀',q:'Python тілінде FOR циклі не үшін қолданылады?',opts:['Қайталау үшін','Сурет салу үшін','Компьютерді өшіру үшін','Файлды сақтау үшін'],a:0,hint:'Цикл бір әрекетті бірнеше рет орындауға көмектеседі.',explain:'FOR циклі қайталанатын әрекеттерді орындау үшін қолданылады.'},
+{title:'🪐 2-миссия: Сандар планетасы',name:'Кодтағы сандарды өзгерт!',desc:'Дайын кодты пайдаланып, 1-ден 7-ге дейінгі сандарды экранға шығар. Тек range ішіндегі сандарды өзгерт!',pic:'🪐 1️⃣ 2️⃣ 3️⃣ 4️⃣',q:'Басталуы 1, соңғы шығатын сан 7 болу үшін range сандарын қалай өзгертесің?',code:'for i in range(0, 6):\n    print(i)',hint:'range(1, 8) деп өзгерт. range соңғы шекараны қоспайды.',validate:c=>/range\s*\(\s*1\s*,\s*8\s*\)/.test(c)&&/print\s*\(\s*i\s*\)/.test(c),result:'1\\n2\\n3\\n4\\n5\\n6\\n7',explain:'range(1, 8) 1-ден 7-ге дейінгі сандарды шығарады.'},
+{title:'🌙 3-миссия: Айға саяхат',name:'Қадамды өзгерт!',desc:'WALL-E тек жұп сандармен жүретін жолды іздейді. Кодтағы қадамды өзгерт.',pic:'🌙 2️⃣ 4️⃣ 6️⃣ 8️⃣',q:'2, 4, 6, 8, 10 шығу үшін үшінші сан қандай болуы керек?',code:'for i in range(2, 11, 1):\n    print(i)',hint:'range(2, 11, 2): үшінші аргумент — қадам.',validate:c=>/range\s*\(\s*2\s*,\s*11\s*,\s*2\s*\)/.test(c)&&/print\s*\(\s*i\s*\)/.test(c),result:'2\\n4\\n6\\n8\\n10',explain:'Үшінші аргумент 2 болғанда цикл екі қадаммен қайталанады.'},
+{title:'🌱 4-миссия: Жасыл планета',name:'Шартты өзгерт!',desc:'Оқушылардың бойын тексер. 145 см-ден төмен оқушыларды санау керек.',pic:'👧 135см　👦 145см　🧒 130см　👧 150см',q:'Кодтағы 140 санын қандай санға ауыстыру керек?',code:'heights = [135, 145, 130, 150]\nz = 0\nfor x in heights:\n    if x < 140:\n        z += 1\nprint(z)',hint:'if x < ... шартындағы шекті санды 145-ке өзгерт.',validate:c=>/x\s*<\s*145/.test(c)&&/z\s*=\s*0/.test(c)&&/z\s*\+=\s*1/.test(c)&&/for\s+x\s+in\s+heights/.test(c),result:'2 оқушы',explain:'145 см-ден төмен бойлар: 135 және 130. Барлығы — 2 оқушы.'},
+{title:'🏆 5-миссия: Соңғы құпия',name:'Қорытынды тест',desc:'WALL-E батареясын толтыру үшін 1-ден 10-ға дейінгі сандардың қосындысын тап.',pic:'🔋 ⚡ 🤖 🏆',q:'1 + 2 + 3 + ... + 10 қосындысы нешеге тең?',opts:['45','50','55','60'],a:2,hint:'Сандарды жұптап қос: 1+10, 2+9, 3+8 және т.б.',explain:'Дұрыс жауап — 55!'}
+];
+function emotion(type,msg){const r=$('robot');r.className='wall-e '+type;const labels={happy:'🥳 Қуанышты! Қолдарын көтеріп секіріп жатыр!',laugh:'😂 Күліп жатыр!',shy:'😊 Ұялып тұр!',angry:'😠 Ашуланып тұр!',sad:'😔 Мұңайып тұр!',cry:'😭 Жылап жатыр!',neutral:'🤖 Ойланып тұр!'};$('mood').textContent=labels[type];if(msg)$('speech').innerHTML='<b>WALL-E:</b> '+msg}
+function draw(){locked=false;const t=missions[index];$('level').textContent='МИССИЯ '+(index+1)+'/5';$('score').textContent='⭐ '+points+' ұпай';$('hearts').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);$('bar').style.width=(index/5*100)+'%';$('title').textContent=t.title;$('taskname').textContent=t.name;$('desc').textContent=t.desc;$('picture').textContent=t.pic;$('question').textContent=t.q;$('answers').innerHTML='';$('answers').hidden=!!t.code;$('editor').hidden=!t.code;if(t.code)$('code').value=t.code;
+if(t.opts)t.opts.forEach((v,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>{if(locked)return;document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('answers').dataset.selected=i;emotion('neutral','Жауабыңды таңдадың! Дайын болсаң, тексеріп көр.');};$('answers').appendChild(b)});
+$('output').className='output';$('output').textContent='WALL-E сенің жауабыңды күтіп тұр...';$('next').hidden=true;$('check').disabled=false;$('check').hidden=false;$('hint').hidden=false;emotion('neutral','Келесі миссияға дайынмын! Маған көмектесші!')}
+function win(result){locked=true;points+=20;$('score').textContent='⭐ '+points+' ұпай';$('bar').style.width=((index+1)/5*100)+'%';$('output').className='output good';$('output').textContent='✓ ДҰРЫС ЖАУАП!\n'+result;emotion('happy','УРААА! 🎉 Сен кереметсің! Мен қуаныштан қолымды көтеріп тұрмын! +20 ұпай!');$('check').disabled=true;$('next').hidden=false;$('next').textContent=index===4?'🏆 КВЕСТТІ АЯҚТАУ':'КЕЛЕСІ ТАПСЫРМА ➜'}
+function wrong(){lives=Math.max(0,lives-1);$('hearts').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);$('output').className='output bad';$('output').textContent='✗ ҚАТЕ ЖАУАП!\nҚайта ойланып көр. Кеңесті пайдалан немесе WALL-E-ді сипа!';emotion(lives===0?'cry':'sad',lives===0?'Бууу! Мен жылап тұрмын! Бірақ берілме! 😭':'Ой, бұл дұрыс емес сияқты... 😢 Қайта байқап көрші!');if(lives===0){lives=3;setTimeout(()=>$('hearts').textContent='❤️❤️❤️',800)}}
+$('check').onclick=()=>{if(locked)return;const t=missions[index];let ok=t.code?t.validate($('code').value):Number($('answers').dataset.selected)===t.a;if(ok)win(t.result||t.explain);else wrong()};
+$('hint').onclick=()=>{emotion('neutral','💡 '+missions[index].hint);$('output').textContent='КЕҢЕС:\n'+missions[index].hint};
+$('next').onclick=()=>{if(index<4){index++;draw()}else{$('title').textContent='🏆 ҒАРЫШ ҚҰТҚАРЫЛДЫ!';$('taskname').textContent='СЕН — PYTHON ШЕБЕРІСІҢ!';$('desc').textContent='Барлық бес миссияны орындадың! WALL-E саған алғыс айтады!';$('picture').textContent='🌍 🤖 🏆 🎉';$('question').textContent='FOR циклін сен меңгердің!';$('answers').hidden=true;$('editor').hidden=true;$('check').hidden=true;$('hint').hidden=true;$('output').textContent='🎊 ҚОРЫТЫНДЫ: '+points+'/100 ұпай\nWALL-E ғаламшарды құтқарғаныңа рақмет!';$('bar').style.width='100%';$('level').textContent='МИССИЯ ОРЫНДАЛДЫ';$('next').textContent='🔄 ҚАЙТА ОЙНАУ';emotion('happy','СЕН МЕНІҢ ЕҢ ЖАҚЫН ДОСЫМСЫҢ! 🎉🤖');$('next').onclick=()=>{index=0;points=0;lives=3;$('next').onclick=null;draw()}}};
+$('robot').onclick=()=>{touch++;const types=['happy','laugh','shy','angry','sad','cry'];const msgs=['Мені сипадың! Қандай керемет! 🥳','Ха-ха-ха! Қытықтама! 😂','Ой, ұялып кеттім ғой! 😊','Гррр! Мен ашуланып кеттім! 😠','Мені тағы сипашы... 😔','Уа-а-а! 💧😭'];const i=(touch-1)%6;emotion(types[i],msgs[i])};
+$('robot').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('robot').click()}};
+document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{const m=b.dataset.mood;const msg={happy:'Ура! Мен бақыттымын! 🥳',laugh:'Ха-ха-ха! 😂',shy:'Мен ұялып тұрмын! 😊',angry:'Гррр! 😠',sad:'Мен мұңайып тұрмын... 😔',cry:'Бууу! 💧😭'};emotion(m,msg[m])});
+draw();
+})();
+</script>
+</body>
+</html>
