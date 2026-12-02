@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Циклдер әлемі — Python квесті</title>
+<style>
+:root{--ink:#26345b;--muted:#7180a5;--purple:#7967f5;--blue:#54a8ff;--mint:#42d6b0;--pink:#ff82ad;--yellow:#ffd66b;--bg:#f4f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 5%,#fff 0,#f4f7ff 42%,#edf3ff 100%);font-family:ui-rounded,"Trebuchet MS",Arial,sans-serif;color:var(--ink)}
+header{padding:18px 3vw 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#8a78ff,#52b9ff);display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 8px 20px #8b8aff55}
+h1{font-size:clamp(20px,3vw,30px);margin:0;font-weight:900;letter-spacing:-.5px}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.topstats{display:flex;gap:9px;flex-wrap:wrap}.pill{background:white;border:1px solid #e7eaff;padding:9px 14px;border-radius:15px;font-size:13px;font-weight:800;box-shadow:0 5px 14px #5266a00c}
+main{padding:8px 3vw 30px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:18px;max-width:1500px;margin:auto}
+.panel{background:#fff;border:1px solid #e6eaff;border-radius:24px;box-shadow:0 14px 40px #465c9b12;overflow:hidden;min-width:0}
+.panelhead{padding:17px 20px;background:linear-gradient(100deg,#f0edff,#eaf6ff);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panelhead h2{margin:0;font-size:17px}.tag{font-size:11px;font-weight:900;background:#fff;color:#7867e9;border-radius:20px;padding:7px 10px}
+.leftbody{padding:17px 20px 20px}.taskbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+select,button{font:inherit;border:0;cursor:pointer}select{background:#f2f4ff;border:1px solid #e1e6ff;color:var(--ink);padding:10px 12px;border-radius:12px;font-weight:700;max-width:100%}
+.taskdesc{padding:12px 14px;border-radius:14px;background:#fff9e9;border:1px solid #ffedbd;font-size:13px;line-height:1.5;margin-bottom:12px}
+.code-label{display:flex;align-items:center;justify-content:space-between;margin:12px 0 7px;font-size:12px;font-weight:900;color:#7581a3}
+textarea{width:100%;min-height:240px;resize:vertical;background:#202943;color:#dce8ff;border:2px solid #334365;border-radius:16px;padding:15px;font:14px/1.65 Consolas,Monaco,monospace;outline:none;tab-size:4}
+textarea:focus{border-color:#8c7dff;box-shadow:0 0 0 3px #8c7dff22}
+.hint{font-size:11px;color:#8792ae;margin:8px 0 13px;line-height:1.5}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.btn{padding:11px 15px;border-radius:13px;font-weight:900;font-size:13px;transition:.18s;box-shadow:0 5px 12px #5c6c981c}.btn:hover{transform:translateY(-2px);filter:brightness(1.03)}.primary{background:linear-gradient(110deg,#8170ff,#5c9fff);color:white}.mint{background:#dffaf2;color:#168b70}.soft{background:#f0efff;color:#6b5be0}.yellow{background:#fff2c9;color:#9b7100}
+.params{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.param{background:#f6f8ff;border:1px solid #e8edff;border-radius:13px;padding:9px}.param label{display:block;font-size:10px;color:#7a87a8;font-weight:900;margin-bottom:5px}.param input{width:100%;border:0;background:transparent;color:#33416b;font-weight:900;font-size:16px;outline:0}
+.rightbody{padding:18px;display:flex;flex-direction:column;gap:13px}
+.robotstage{min-height:275px;border-radius:20px;background:linear-gradient(145deg,#e7f8ff,#f1edff 60%,#fff0f6);position:relative;overflow:hidden;display:grid;place-items:center}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1.5px,transparent 1.5px);background-size:34px 34px;opacity:.7}
+.robot{position:relative;z-index:1;width:150px;height:170px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 14px 12px #6876a833)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.robot .antenna{position:absolute;left:72px;top:0;width:6px;height:27px;background:#7786bc;border-radius:8px}.robot .antenna:after{content:"";position:absolute;top:-7px;left:-5px;width:16px;height:16px;border-radius:50%;background:#ffcc66;box-shadow:0 0 0 5px #ffcc6633}
+.head{position:absolute;left:15px;top:25px;width:120px;height:90px;border:6px solid #7b8cbd;border-radius:28px;background:linear-gradient(145deg,#fff,#d9e9ff);box-shadow:inset -8px -8px 0 #c8d9f5}
+.eye{position:absolute;top:31px;width:15px;height:19px;border-radius:50%;background:#5366a4;animation:blink 4s infinite}.eye.left{left:27px}.eye.right{right:27px}
+@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+.mouth{position:absolute;left:48px;top:61px;width:25px;height:11px;border-bottom:4px solid #f28aa9;border-radius:0 0 20px 20px}
+.cheek{position:absolute;top:56px;width:13px;height:7px;background:#ff9db8;border-radius:50%;opacity:.7}.cheek.l{left:12px}.cheek.r{right:12px}
+.bodybot{position:absolute;left:38px;top:119px;width:74px;height:44px;border-radius:18px;background:linear-gradient(135deg,#8c9eff,#6b78da);border:5px solid #7b8cbd}
+.bodybot:after{content:"";position:absolute;left:27px;top:8px;width:10px;height:10px;border-radius:50%;background:#ffdc7a;box-shadow:0 0 0 5px #ffffff44}
+.arm{position:absolute;top:125px;width:23px;height:12px;border-radius:12px;background:#8796d8}.arm.l{left:16px;transform:rotate(25deg)}.arm.r{right:16px;transform:rotate(-25deg)}
+.robot.happy{animation:happy .55s ease-in-out 3}.robot.sad{animation:sad .4s ease-in-out 3}.robot.think{animation:think 1s ease-in-out infinite}
+@keyframes happy{50%{transform:translateY(-22px) rotate(8deg)}}@keyframes sad{0%,100%{transform:translateY(0)}50%{transform:translateY(5px) rotate(-8deg)}}@keyframes think{50%{transform:rotate(5deg) translateY(-4px)}}
+.robot.sad .mouth{top:69px;border-bottom:0;border-top:4px solid #f28aa9;border-radius:20px 20px 0 0}
+.bubble{position:absolute;z-index:2;top:18px;right:14px;max-width:150px;background:white;border-radius:16px;padding:10px 12px;font-size:12px;font-weight:800;box-shadow:0 5px 18px #566b9b22;line-height:1.35}
+.bubble:after{content:"";position:absolute;left:20px;bottom:-7px;border-width:8px 8px 0 0;border-style:solid;border-color:white transparent transparent transparent}
+.robotname{text-align:center;font-size:14px;font-weight:900;margin-top:-4px}.robotname span{color:#8b7af1}
+.status{background:#f6f8ff;border:1px solid #e8edff;padding:12px 14px;border-radius:15px;font-size:13px;line-height:1.45;min-height:58px}
+.output{background:#202943;color:#d9e8ff;border-radius:15px;padding:13px;min-height:145px;max-height:220px;overflow:auto;font:13px/1.7 Consolas,monospace;white-space:pre-wrap}
+.outputtitle{font-size:12px;font-weight:900;color:#7b88aa;margin-bottom:-6px}
+.missions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mission{border:1px solid #e7ebff;border-radius:13px;padding:10px;background:#fff;font-size:11px;font-weight:800;text-align:left;color:#64729a}.mission b{display:block;color:#33416b;font-size:12px;margin-bottom:3px}
+.progress{height:8px;background:#edf0ff;border-radius:20px;overflow:hidden;margin-top:7px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c70ff,#45d5b1);transition:.5s}
+footer{text-align:center;color:#98a2bb;font-size:11px;padding:0 10px 20px}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:7px 12px 24px}header{padding:14px 12px}.robotstage{min-height:245px}.params{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:430px){.leftbody,.rightbody{padding:13px}.panelhead{padding:14px}.params{grid-template-columns:repeat(2,1fr)}textarea{min-height:220px;font-size:12px}.topstats{width:100%}.pill{flex:1;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🤖</div><div><h1>Циклдер әлемі</h1><div class="sub">Python коды • Кірістірілген циклдер • Робот-квест</div></div></div>
+ <div class="topstats"><div class="pill">⭐ Ұпай: <span id="score">0</span></div><div class="pill">🏅 Деңгей: <span id="level">1</span></div><div class="pill">🎯 Орындалды: <span id="done">0</span>/4</div></div>
+</header>
+<main>
+<section class="panel">
+ <div class="panelhead"><h2>💻 Python зертханасы</h2><span class="tag">КОДТЫ ӨЗГЕРТІП КӨР!</span></div>
+ <div class="leftbody">
+  <div class="taskbar"><select id="task" aria-label="Тапсырма таңда"><option value="table">1. Көбейту кестесі</option><option value="rectangle">2. Жұлдызды тіктөртбұрыш</option><option value="prime">3. Жай сандарды тап</option><option value="pairs">4. Сан жұптарын ізде</option></select><button class="btn soft" id="newtask">↻ Кодты жаңарту</button></div>
+  <div class="taskdesc" id="desc">Екі циклді пайдаланып, 1-ден 5-ке дейінгі сандардың көбейту кестесін шығар. Сыртқы цикл — жол, ішкі цикл — баған.</div>
+  <div class="code-label"><span>🧩 ӨЗГЕРТУГЕ БОЛАТЫН PYTHON КОДЫ</span><span>main.py</span></div>
+  <textarea id="code" spellcheck="false"></textarea>
+  <div class="hint">Кодтағы <b>range()</b> шектерін, көбейту амалын, шартты және цикл құрылымын өзгертіп көр. Бұл оқу симуляторы төмендегі таныс кірістірілген цикл үлгілерін орындайды.</div>
+  <div class="controls"><button class="btn primary" id="run">▶ Кодты орындау</button><button class="btn mint" id="check">✓ Тапсырманы тексеру</button><button class="btn yellow" id="hintbtn">💡 Көмек</button><button class="btn soft" id="reset">⟲ Қалпына келтіру</button></div>
+  <div class="params">
+   <div class="param"><label>БАСТАЛУЫ</label><input id="start" type="number" value="1"></div>
+   <div class="param"><label>АЯҚТАЛУЫ (range соңғысы кірмейді)</label><input id="end" type="number" value="6"></div>
+   <div class="param"><label>ҚАДАМ</label><input id="step" type="number" value="1"></div>
+   <div class="param"><label>ІШКІ ЦИКЛ СОҢЫ</label><input id="inner" type="number" value="6"></div>
+   <div class="param"><label>ШАРТ / БӨЛГІШ</label><input id="condition" type="number" value="2"></div>
+   <div class="param"><label>КЕСТЕ ӘРЕКЕТІ</label><select id="operation"><option value="*">Көбейту ×</option><option value="+">Қосу +</option><option value="-">Азайту −</option></select></div>
+  </div>
+ </div>
+</section>
+<section class="panel">
+ <div class="panelhead"><h2>🌈 Роботтың әлемі</h2><span class="tag">LIVE SIMULATOR</span></div>
+ <div class="rightbody">
+  <div class="robotstage"><div class="stars"></div><div class="bubble" id="bubble">Сәлем! Мен Ботикпін! Кодты бірге зерттейік! ✨</div>
+   <div class="robot" id="robot"><div class="antenna"></div><div class="head"><div class="eye left"></div><div class="eye right"></div><div class="cheek l"></div><div class="cheek r"></div><div class="mouth"></div></div><div class="bodybot"></div><div class="arm l"></div><div class="arm r"></div></div>
+  </div>
+  <div class="robotname">🤖 БОТИК <span>• Python көмекшісі</span></div>
+  <div class="status" id="status">Мен дайынмын! Сол жақтан тапсырманы таңда да, кодты орында. Дұрыс жауап берсең, жұлдыз жинаймыз! ⭐</div>
+  <div class="outputtitle">📟 ПРОГРАММАНЫҢ НӘТИЖЕСІ</div><div class="output" id="output">>>> Нәтиже осы жерде көрсетіледі...\n>>> Кірістірілген циклді іске қос!</div>
+  <div><div class="outputtitle">🚀 КВЕСТ ОРЫНДАЛУЫ</div><div class="progress"><i id="bar"></i></div></div>
+  <div class="missions">
+   <div class="mission"><b>🧮 1-квест</b>Көбейту кестесі</div><div class="mission"><b>✨ 2-квест</b>Тіктөртбұрыш салу</div>
+   <div class="mission"><b>🔍 3-квест</b>Жай сандар</div><div class="mission"><b>🔗 4-квест</b>Сан жұптары</div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>Оқу симуляторы • Python синтаксисін тәжірибе арқылы меңгер • Әрекет жасап, қатеден үйрен! 💜</footer>
+<script>
+const $=id=>document.getElementById(id);
+const tasks={
+table:{desc:"Екі циклді пайдаланып, 1-ден 5-ке дейінгі сандардың көбейту кестесін шығар. Сыртқы цикл — жол, ішкі цикл — баған.",code:'for i in range(1, 6):\n    for j in range(1, 6):\n        print(i * j, end="\\\\t")\n    print()',s:1,e:6,inner:6,c:2,op:"*",hint:"Сыртқы цикл жол нөмірін, ішкі цикл баған нөмірін өзгертеді. print() ішкі циклден тыс тұруы керек."},
+rectangle:{desc:"Кірістірілген цикл арқылы 4 қатардан және 6 бағаннан тұратын жұлдызды тіктөртбұрыш құрастыр.",code:'for i in range(1, 5):\n    for j in range(1, 7):\n        print("*", end=" ")\n    print()',s:1,e:5,inner:7,c:2,op:"*",hint:"Сыртқы цикл — қатар саны (4), ішкі цикл — әр қатардағы жұлдыз саны (6)."},
+prime:{desc:"2-ден 30-ға дейінгі жай сандарды тап. Ішкі цикл санның бөлгішін тексереді. Жай сан тек 1-ге және өзіне бөлінеді.",code:'for x in range(2, 31):\n    z = 0\n    for j in range(2, x):\n        if x % j == 0:\n            z = 1\n    if z == 0:\n        print(x, end=" ")',s:2,e:31,inner:31,c:2,op:"*",hint:"Егер x % j == 0 болса, санның бөлгіші табылды. z=1 деп белгіле. Бөлгіш табылмаса, сан жай сан."},
+pairs:{desc:"1-ден 4-ке дейінгі екі саннан барлық мүмкін жұптарды (i, j) шығар. Екі цикл әртүрлі комбинацияларды тексереді.",code:'for i in range(1, 5):\n    for j in range(1, 5):\n        print(i, j)',s:1,e:5,inner:5,c:2,op:"*",hint:"Әр i мәні үшін j циклі толық орындалады. Сондықтан 4 × 4 = 16 жұп шығады."}
+};
+let score=0,done=new Set(),lastResult=[],lastTask="table";
+function loadTask(){let t=tasks[$("task").value];$("desc").textContent=t.desc;$("code").value=t.code;$("start").value=t.s;$("end").value=t.e;$("step").value=1;$("inner").value=t.inner;$("condition").value=t.c;$("operation").value=t.op;setMood("hello","Жаңа квест басталды! Кодты зерттеп көр! 🚀");$("output").textContent=">>> Код дайын.\n>>> Орындау батырмасын бас!";}
+function setMood(m,msg){$("robot").className="robot "+(m==="hello"?"":m);$("bubble").textContent=msg;}
+function params(){return {s:parseInt($("start").value)||1,e:parseInt($("end").value)||1,st:Math.max(1,Math.abs(parseInt($("step").value)||1)),inn:parseInt($("inner").value)||1,c:parseInt($("condition").value)||2,op:$("operation").value};}
+function runCode(){
+ const id=$("task").value,p=params(),code=$("code").value;let out=[],loops=0;
+ const rangeMatches=[...code.matchAll(/range\s*\(\s*(-?\d+)\s*,\s*(-?\d+)(?:\s*,\s*(-?\d+))?\s*\)/g)];
+ if(!code.includes("for ")||rangeMatches.length<2){setMood("sad","Ой! Екі for циклі табылмады. Кірістірілген цикл керек!");$("status").textContent="Қате: кемінде екі range() бар for циклі болуы керек."; $("output").textContent="SyntaxError: nested for loop табылмады.";return null;}
+ const a=rangeMatches[0],b=rangeMatches[1],start=Number(a[1]),end=Number(a[2]),step=Number(a[3]||1),ins=Number(b[2]);
+ if(step===0||Number(b[3]||1)===0){setMood("sad","Қадам нөл болмауы керек!");$("output").textContent="ValueError: range() arg 3 must not be zero";return null;}
+ const vals=(x,y,z)=>{let r=[];if(z>0){for(let n=x;n<y&&r.length<300;n+=z)r.push(n)}else{for(let n=x;n>y&&r.length<300;n+=z)r.push(n)}return r};
+ let outer=vals(start,end,step),inner=vals(Number(b[1]),ins,Number(b[3]||1));
+ const hasIf=/if\s+/.test(code),isPrime=/x\s*%\s*j|% *j/.test(code),isStar=/print\s*\(\s*["']\*["']/.test(code),isPair=/print\s*\(\s*i\s*,\s*j/.test(code);
+ if(id==="prime"||isPrime){for(let x of outer){let z=0;for(let j of inner){loops++;if(j>1&&x%j===0)z=1;}if(z===0&&x>1)out.push(x)}}
+ else if(id==="rectangle"||isStar){for(let i of outer){let row=[];for(let j of inner){loops++;row.push("*")}out.push(row.join(" "))}}
+ else if(id==="pairs"||isPair){for(let i of outer)for(let j of inner){loops++;out.push("("+i+", "+j+")")}}
+ else {for(let i of outer){let row=[];for(let j of inner){loops++;let v=p.op==="*"?i*j:p.op==="+"?i+j:i-j;row.push(v)}out.push(row.join("\t"))}}
+ let result=out.join("\n");if(!result)result="(Нәтиже бос — range шектерін тексер)";
+ $("output").textContent=result+"\n\n>>> Сыртқы цикл: "+outer.length+" рет\n>>> Ішкі цикл: "+inner.length+" рет / әр айналымда\n>>> Ішкі циклдің жалпы орындалуы: "+loops+" рет";
+ $("status").textContent="Код орындалды! Сыртқы цикл "+outer.length+" рет, ішкі цикл жалпы "+loops+" рет жұмыс істеді. Нәтижені тапсырмамен салыстыр.";
+ setMood("think","Кодты орындадым! Нәтижені бірге тексерейік. 🧠");lastResult=out;lastTask=id;return {out,outer,inner,loops};
+}
+function check(){let r=runCode();if(!r)return;let id=$("task").value,p=params(),ok=false;
+ if(id==="table")ok=r.out.length>0&&r.out[0].split(/\s+/).filter(Boolean).length>=2&&r.out.some(x=>x.includes(String(p.s*p.s)));
+ if(id==="rectangle")ok=r.out.length===4&&r.out.every(x=>x.trim().split(/\s+/).length===6);
+ if(id==="prime"){let expected=[];for(let n=p.s;n<p.e;n++){if(n<2)continue;let prime=true;for(let d=2;d<n;d++)if(n%d===0)prime=false;if(prime)expected.push(n)}ok=JSON.stringify(r.out.map(Number))===JSON.stringify(expected)}
+ if(id==="pairs")ok=r.out.length===16;
+ if(ok){if(!done.has(id)){done.add(id);score+=10;$("score").textContent=score;$("done").textContent=done.size;$("level").textContent=Math.floor(score/20)+1;$("bar").style.width=(done.size*25)+"%"}setMood("happy","УРАА! Дұрыс орындадың! Сен нағыз Python шеберісің! 🎉⭐");$("status").textContent="Жарайсың! Тапсырма дұрыс орындалды. +"+(done.has(id)?"Ұпай есептелді":"")+" Келесі квестке өт!";
+ }else{setMood("sad","Әлі кішкене түзету керек! Қайта байқап көресің! 💪");$("status").textContent="Бұл нәтиже тапсырма талабына толық сәйкес емес. range шектерін, ішкі циклді және шартты тексер."}
+}
+$("run").onclick=runCode;$("check").onclick=check;$("newtask").onclick=loadTask;$("task").onchange=loadTask;$("reset").onclick=()=>{loadTask();$("output").textContent=">>> Бастапқы код қалпына келтірілді.";setMood("hello","Қайта бастауға дайынмын! ✨")};$("hintbtn").onclick=()=>{setMood("think","Кішкентай кеңес! 💡");$("status").textContent=tasks[$("task").value].hint};
+loadTask();
+</script>
+</body></html>
