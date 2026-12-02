@@ -149,4 +149,14 @@ html[data-oy-theme="dark"] :is(.dashHero,.studioTeacher){animation:oyMintGlow 5s
 #publicHero .float.b{animation-delay:1s}
 dialog[open]{animation:oyMintEnter .24s ease both}
 }
-</style></body></html>
+</style><style>
+@keyframes oyShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes oyReveal{from{opacity:.25;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes oyOrbit{0%,100%{transform:translate(0,0)}50%{transform:translate(-22px,12px)}}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-oy-theme="dark"]) :is(.dashHero,.studioTeacher,.profileCover){background:linear-gradient(110deg,#d8f2e6,#a9ddc7,#e8f8ef,#d8f2e6)!important;background-size:300% 300%!important;animation:oyShimmer 7s ease infinite!important}
+html[data-oy-theme="dark"] :is(.dashHero,.studioTeacher,.profileCover){background:linear-gradient(110deg,#142c23,#286449,#17382b,#142c23)!important;background-size:300% 300%!important;animation:oyShimmer 7s ease infinite!important}
+.dashHero:after{animation:oyOrbit 5s ease-in-out infinite!important}
+.oyMotionReveal{animation:oyReveal .55s cubic-bezier(.2,.7,.2,1) both!important}
+}
+</style><script>(()=>{const motion=matchMedia('(prefers-reduced-motion: reduce)');function reveal(e){if(motion.matches||!e||!e.getClientRects().length)return;e.classList.remove('oyMotionReveal');void e.offsetWidth;e.classList.add('oyMotionReveal')}document.addEventListener('click',e=>{if(!e.target.closest('button,a'))return;requestAnimationFrame(()=>{document.querySelectorAll('.teacherContent>section,.studentContent>section,dialog[open]').forEach(reveal)})});const root=document.getElementById('teacherTopics');if(root)new MutationObserver(()=>{root.querySelectorAll('article').forEach((e,i)=>{e.style.animationDelay=Math.min(i,8)*55+'ms';reveal(e)})}).observe(root,{childList:true});})();</script></body></html>
