@@ -334,4 +334,23 @@ body #dashboard .dashQuick>button{min-height:100px!important;padding:20px!import
 @media(max-width:650px){body #tests .oyQuizHero{padding:22px!important}body #tests .oyQuizHero h3{font-size:25px!important}body #publicHero{padding:20px!important}}
 </style><script>
 (()=>{const sel='.studentContent > section, #teacherHome,#teacherMaterials,#teacherPlan,#teacherClasses,#teacherResults,#teacherProfile';const obs=new MutationObserver(rs=>{for(const r of rs){const e=r.target;if(!e.hidden&&e.getClientRects().length&&!matchMedia('(prefers-reduced-motion: reduce)').matches)e.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,easing:'ease-out'})}});document.querySelectorAll(sel).forEach(e=>obs.observe(e,{attributes:true,attributeFilter:['hidden']}))})();
-</script></body></html>
+</script><style>
+body #publicHero{margin-top:24px!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;gap:clamp(24px,4vw,64px)!important;border-color:#b8dccc!important}
+body #publicHero>div:first-child{min-width:0}
+body #publicHero .teammark{display:inline-flex!important;align-items:center;gap:7px;margin:0 0 14px!important}
+body #publicHero .eyebrow{display:block!important;margin:0 0 22px!important;line-height:1.5;letter-spacing:.09em!important}
+body #publicHero h1{font-size:clamp(34px,4.1vw,66px)!important;letter-spacing:-.035em!important;line-height:1.12!important;margin:0 0 22px!important}
+body #publicHero .visual{display:flex!important;align-items:center;justify-content:center;min-height:390px!important;height:auto!important;padding:42px 30px 52px!important;overflow:hidden!important}
+body #publicHero .launchCode{position:relative!important;inset:auto!important;transform:none!important;rotate:none!important;width:100%!important;max-width:460px!important;margin:0!important;min-width:0;background:#10251e!important;border:1px solid #498c72!important;overflow:hidden}
+body #publicHero .launchTop,body #publicHero .launchBottom{background:#203e32!important;color:#d5f3e5!important}
+body #publicHero .launchCode pre{font-size:clamp(13px,1.5vw,20px)!important;line-height:1.8!important;padding:24px!important;white-space:pre-wrap}
+body #publicHero .float{display:none!important}
+body #publicHero .visualbrand{position:absolute!important;bottom:17px!important;left:30px!important;color:#d5f3e5!important}
+body #publicHero .stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+body #publicHero .stats>div{background:#e2f2e9!important;border:1px solid #b8dccc!important;border-radius:15px!important;padding:15px!important;color:#173f33!important}
+body #publicHero .stats>div :is(strong,small){color:#173f33!important}
+html[data-oy-theme="dark"] body #publicHero .stats>div{background:#203e32!important;border-color:#426b59!important}
+html[data-oy-theme="dark"] body #publicHero .stats>div :is(strong,small){color:#e6fff4!important}
+@media(max-width:900px){body #publicHero{grid-template-columns:1fr!important}body #publicHero .visual{min-height:320px!important}}
+@media(max-width:480px){body #publicHero .visual{padding:24px 14px 45px!important}body #publicHero .stats>div{padding:9px!important}body #publicHero .stats small{font-size:11px!important}}
+</style></body></html>
