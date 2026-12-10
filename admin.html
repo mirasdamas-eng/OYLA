@@ -21,4 +21,28 @@ body #tests .oyQuizTile button,body .oyNationalDialog .pill{background:#926b30!i
 html[data-oy-theme="dark"] body #tests .oyQuizTile button,html[data-oy-theme="dark"] body .oyNationalDialog .pill{background:#d5ad63!important;color:#102c3c!important}
 body #publicHero .actions .pill:not(.secondary){background:#d5ad63!important;color:#102c3c!important}
 body #publicHero .visual:after{content:"";position:absolute;inset:10px;border:1px solid #d5ad6340;border-radius:26px;pointer-events:none}
+</style><style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:wght@600;700&display=swap');
+html body,html body button,html body input,html body select,html body textarea{font-family:'Manrope','Segoe UI',sans-serif!important}
+html body h1,html body h2{font-family:'Noto Serif',Georgia,serif!important;letter-spacing:-.035em!important;font-weight:700!important}
+html body pre,html body code{font-family:Consolas,monospace!important}
+body #publicHero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#fffaf0,#f0e0c5)!important;box-shadow:0 24px 65px #102c3c20!important}
+html[data-oy-theme="dark"] body #publicHero{background:radial-gradient(ellipse at 90% 0,#36566a 0,transparent 60%),linear-gradient(135deg,#102c3c,#0b202d)!important}
+body #publicHero:before{content:"";position:absolute;inset:10px;border:1px solid #d5ad6350;border-radius:24px;pointer-events:none;z-index:-1}
+body #publicHero h1{font-size:clamp(32px,3.7vw,60px)!important;line-height:1.18!important}
+body #publicHero .visual{background:radial-gradient(circle at 50% 40%,#36566a,#102c3c 70%)!important;box-shadow:0 20px 45px #102c3c35!important}
+body #publicHero .visual:before{width:100%!important;height:100%!important;top:0!important;right:0!important;background:repeating-conic-gradient(from 45deg,#d5ad63 0 5%,transparent 5% 25%)!important;mask-image:radial-gradient(ellipse,transparent 45%,#000 95%)!important;opacity:.16!important}
+body #publicHero .launchCode{box-shadow:0 20px 45px #0005!important;border:1px solid #d5ad6380!important}
+body #publicHero .stats>div{box-shadow:0 5px 16px #102c3c0c!important}
+body #publicHero .actions .pill:not(.secondary),body #sideNav button.active,body .teacherMenu button.active{background:linear-gradient(135deg,#f2d69b,#c59a50)!important;color:#102c3c!important;box-shadow:0 5px 15px #b38a4633!important}
+body :is(.teacherCard,.oyQuizTile,.dashQuick>button,.teacherTools>button,.teacherGradeTiles>button,.teacherMetrics>article){border-radius:20px!important;box-shadow:0 8px 24px #102c3c12!important}
+body :is(.teacherCard,.oyQuizTile,.dashQuick>button,.teacherTools>button):hover{box-shadow:0 12px 30px #b38a4628!important;border-color:#d5ad63!important}
+body :is(.dashHero,.teacherHero,.oyQuizHero,.oyMapBanner){border:1px solid #d5ad6370!important;box-shadow:0 12px 32px #102c3c22!important}
+body .resourceIcon{background:#f0e1c6!important;color:#805c27!important}
+body #tests .oyQuizTile:nth-child(n){border-top-color:#d5ad63!important}
+body #tests .oyQuizTile:after{color:#b38a4660!important}
+body #tests .oyQuizTile .oyQuizNumber{background:#f0e1c6!important;color:#805c27!important}
+body dialog{border-radius:24px!important;box-shadow:0 24px 80px #0004!important}
+body button:focus-visible{outline:3px solid #d5ad63!important;outline-offset:3px}
+@media(max-width:600px){body #publicHero h1{font-size:32px!important}}
 </style></body></html>
